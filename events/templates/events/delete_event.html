@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Delete Event</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-primary px-4">
+  <span class="navbar-brand">🎫 Event Registration System</span>
+</nav>
+<div class="container mt-4" style="max-width:500px">
+  <div class="card border-danger">
+    <div class="card-body">
+      <h4 class="text-danger">⚠️ Delete Event</h4>
+      <p>Are you sure you want to delete this event?</p>
+      <ul>
+        <li><strong>{{ event.title }}</strong></li>
+        <li>{{ event.location }}</li>
+      </ul>
+      <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'event_list' %}" class="btn btn-secondary ms-2">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+</body>
+</html>
